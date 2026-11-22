@@ -125,12 +125,15 @@ player.addEventListener("click", (event) => {
     const systems = (btn.dataset.os || "windows macos linux").split(" ").filter(k => NAMES[k]);
     const here = systems.includes(os) ? os : systems[0];
     btn.href = file(app, here);
-    btn.querySelector("span").textContent = `Download for ${NAMES[here]}`;
+    // Ember's download is its server, not the watch app
+    btn.querySelector("span").textContent = app === "ember" ? `Download the server for ${NAMES[here]}` : `Download for ${NAMES[here]}`;
     const note = document.querySelector(`[data-get-note="${app}"]`);
     if (!note) continue;
     const others = systems.filter(k => k !== here).map(k => `<a class="quiet" href="${file(app, k)}" download>${NAMES[k]}</a>`);
     const also = others.length ? ` Also for ${others.length > 1 ? others.slice(0, -1).join(", ") + " and " + others.at(-1) : others[0]}.` : "";
-    const lead = systems.includes(os) ? how(app, name)[os] : `${name} is for ${systems.map(k => NAMES[k]).join(" and ")}, not ${NAMES[os]}.`;
+    const lead = systems.includes(os) ? how(app, app === "ember" ? "Ember" : name)[os]
+      : app === "ember" ? `Ember's server runs on ${systems.map(k => NAMES[k]).join(" or ")}, not ${NAMES[os]}: put it on the computer your watch is near.`
+      : `${name} is for ${systems.map(k => NAMES[k]).join(" and ")}, not ${NAMES[os]}.`;
     note.innerHTML = lead + also;
   }
 })();
