@@ -26,6 +26,11 @@ python3 -m http.server 8000
   `assets/downloads/xn-brand-kit.zip`.
 - `assets/brand`, `favicon.ico`: the brand kit's files: the lockup and the mark in black and white (SVG and PNG), and
   the icon, dark and light.
+- `assets/social`: the link preview images, one per page (1200 by 630), drawn from the lockup in the brand kit by
+  `tools/make-social-images.py`. Run it again after changing a page's headline.
+- `sitemap.xml`, `robots.txt`: for search engines. Each page's `<head>` also has its canonical address, a description,
+  preview tags and structured data. Every address in them starts `https://xn-software.github.io/Website/`; if the site
+  moves to its own domain, change them all, and add the new `lastmod` to the sitemap when a page changes.
 - `DESIGN.md`: the design rules. Read them before changing anything you can see.
 
 It is ready for GitHub Pages as it is: publish from the root of the default branch.

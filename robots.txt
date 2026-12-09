@@ -1,0 +1,5 @@
+# XN Software. Everything here is free to read and index.
+User-agent: *
+Allow: /
+
+Sitemap: https://xn-software.github.io/Website/sitemap.xml
